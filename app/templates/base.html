@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}CVE Checker{% endblock %}</title>
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  {# WCAG 2.4.1 (Bypass Blocks): first focusable element lets keyboard users
+     jump straight past the repeated header/navigation. #}
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="topbar">
+    <a class="brand" href="/">CVE&nbsp;Checker</a>
+    <nav aria-label="Main">
+      {# WCAG 2.4.8 (Location): mark the link for the current page. #}
+      <a href="/" {% if request and request.url.path == '/' %}aria-current="page"{% endif %}>Dashboard</a>
+      <a href="/findings" {% if request and request.url.path.startswith('/findings') %}aria-current="page"{% endif %}>Findings</a>
+      {% if principal and principal.has_role(settings.admin_role) %}
+        <a href="/admin" {% if request and request.url.path.startswith('/admin') %}aria-current="page"{% endif %}>Admin</a>
+      {% endif %}
+    </nav>
+    <div class="who">
+      {% if principal %}
+        <span class="name">{{ principal.name }}</span>
+        <span class="roles">{{ principal.role_list | join(', ') }}</span>
+      {% endif %}
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+  <footer>
+    <small>Source: Canadian Centre for Cyber Security — Alerts and advisories.</small>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

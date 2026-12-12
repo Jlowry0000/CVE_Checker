@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Admin — CVE Checker{% endblock %}
+{% block content %}
+<h1>Admin</h1>
+
+<section class="panel">
+  <h2>Manual refresh</h2>
+  <p class="muted">Fetch the latest advisories from the Cyber Centre immediately.</p>
+  <button id="refresh-btn" class="primary" type="button">Refresh now</button>
+  <span id="refresh-status" class="status" role="status" aria-live="polite"></span>
+</section>
+
+<section class="panel">
+  <h2>Upload software inventory (MS list)</h2>
+  <p class="muted">CSV columns: <code>product</code> (required), <code>version</code>, <code>vendor</code>, <code>hostname</code>, <code>asset_id</code>, <code>notes</code>.</p>
+  <form id="upload-form" enctype="multipart/form-data">
+    <label>Name <input type="text" name="name" required maxlength="200"></label>
+    <label>Description <input type="text" name="description" maxlength="2000"></label>
+    <label>CSV file <input type="file" name="file" accept=".csv,text/csv" required></label>
+    <label class="inline"><input type="checkbox" name="deactivate_others" value="true" checked> Make this the active inventory</label>
+    <button class="primary" type="submit">Upload</button>
+    <span id="upload-status" class="status" role="status" aria-live="polite"></span>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>Import inventory from a URL</h2>
+  <p class="muted">Provide an HTTPS URL to a CSV with the same columns. Only public hosts are allowed.</p>
+  <form id="url-form">
+    <label>Name <input type="text" name="name" required maxlength="200"></label>
+    <label>URL to CSV <input type="url" name="url" required maxlength="2000" placeholder="https://example.com/inventory.csv"></label>
+    <label>Description <input type="text" name="description" maxlength="2000"></label>
+    <label class="inline"><input type="checkbox" name="deactivate_others" value="true" checked> Make this the active inventory</label>
+    <button class="primary" type="submit">Import from URL</button>
+    <span id="url-status" class="status" role="status" aria-live="polite"></span>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>Run matching</h2>
+  <p class="muted">Match CVEs against the active inventory.</p>
+  <button id="match-btn" class="primary" type="button">Run matching</button>
+  <span id="match-status" class="status" role="status" aria-live="polite"></span>
+</section>
+
+<h2>Inventories</h2>
+{% if inventories %}
+<div class="table-wrap">
+<table>
+  <caption class="visually-hidden">Uploaded inventories</caption>
+  <thead><tr><th scope="col">ID</th><th scope="col">Name</th><th scope="col">Rows</th><th scope="col">Active</th><th scope="col">Uploaded</th><th scope="col">By</th></tr></thead>
+  <tbody>
+    {% for inv in inventories %}
+    <tr>
+      <td>{{ inv.id }}</td>
+      <td>{{ inv.name }}</td>
+      <td>{{ inv.row_count }}</td>
+      <td>{% if inv.is_active %}<span class="badge ok">active</span>{% endif %}</td>
+      <td>{{ inv.uploaded_at }}</td>
+      <td>{{ inv.uploaded_by or '—' }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="muted">No inventories uploaded yet.</p>
+{% endif %}
+
+<h2>Recent refresh runs</h2>
+{% if runs %}
+<div class="table-wrap">
+<table>
+  <caption class="visually-hidden">Recent refresh runs</caption>
+  <thead><tr><th scope="col">ID</th><th scope="col">Trigger</th><th scope="col">Status</th><th scope="col">New</th><th scope="col">Updated</th><th scope="col">Matched</th><th scope="col">Started</th></tr></thead>
+  <tbody>
+    {% for run in runs %}
+    <tr>
+      <td>{{ run.id }}</td>
+      <td>{{ run.trigger }}</td>
+      <td>{{ run.status }}</td>
+      <td>{{ run.new_count }}</td>
+      <td>{{ run.updated_count }}</td>
+      <td>{{ run.matched_count }}</td>
+      <td>{{ run.started_at }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="muted">No runs yet.</p>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/app.js"></script>
+{% endblock %}

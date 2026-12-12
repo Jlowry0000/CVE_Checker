@@ -1,0 +1,36 @@
+<mxfile host="app.diagrams.net" agent="CVE Checker" version="24.0.0">
+  <diagram id="c4-context" name="C4 Context">
+    <mxGraphModel dx="1000" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="person" value="Viewer / Admin&#10;[Person]&#10;Reviews CVEs and manages inventories" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="80" y="260" width="60" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="sys" value="CVE Checker&#10;[Software System]&#10;Ingests Cyber Centre advisories, explains CVEs, matches them against the software inventory" style="rounded=1;fillColor=#1168bd;fontColor=#ffffff;strokeColor=#0b5394;fontStyle=1;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="330" y="240" width="320" height="140" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cccs" value="Cyber Centre Alerts &amp; Advisories&#10;[External System]&#10;JSON feed of published alerts/advisories" style="rounded=1;fillColor=#999999;fontColor=#ffffff;strokeColor=#666666;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="760" y="130" width="200" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="entra" value="Microsoft Entra ID&#10;[External System]&#10;Authentication and app roles" style="rounded=1;fillColor=#999999;fontColor=#ffffff;strokeColor=#666666;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="760" y="380" width="200" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e1" value="Uses (HTTPS)" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="person" target="sys">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="Polls (HTTPS)" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="sys" target="cccs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="Authenticates (OIDC)" style="endArrow=block;html=1;dashed=1;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="sys" target="entra">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

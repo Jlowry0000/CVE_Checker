@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{# Accessible error page. Extends base.html so it inherits the skip link,
+   header/nav and <main id="main-content"> landmark. Context values
+   (principal, settings, status_code, message) may be absent, so each is
+   guarded with {% if %}. #}
+{% block title %}Error{% if status_code %} {{ status_code }}{% endif %} — CVE Checker{% endblock %}
+{% block content %}
+<h1>Error{% if status_code %} {{ status_code }}{% endif %}</h1>
+<p>{{ message or "Something went wrong. Please try again." }}</p>
+<p><a href="/">Return to the dashboard</a></p>
+{% endblock %}

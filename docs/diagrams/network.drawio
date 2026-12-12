@@ -1,0 +1,79 @@
+<mxfile host="app.diagrams.net" agent="CVE Checker" version="24.0.0">
+  <diagram id="network-1" name="Network">
+    <mxGraphModel dx="1100" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="zone-internet" value="Internet / Client" style="rounded=0;dashed=1;fillColor=none;strokeColor=#999999;verticalAlign=top;fontStyle=1;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="20" y="40" width="240" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="user" value="Viewer / Admin&#10;(browser)" style="shape=mxgraph.azure.user;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="60" y="90" width="160" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="entra" value="Microsoft Entra ID&#10;(Easy Auth / OIDC)" style="rounded=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="60" y="180" width="160" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="zone-azure" value="Azure" style="rounded=0;dashed=1;fillColor=none;strokeColor=#999999;verticalAlign=top;fontStyle=1;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="300" y="40" width="860" height="800" as="geometry" />
+        </mxCell>
+
+        <mxCell id="zone-aca" value="Container Apps Environment" style="rounded=0;dashed=1;fillColor=#f5f5f5;strokeColor=#666666;verticalAlign=top;fontStyle=1;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="340" y="90" width="400" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="app" value="Container App&#10;(FastAPI web + API)&#10;HTTPS ingress :443" style="rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="380" y="140" width="320" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="job" value="Container Apps Job&#10;(hourly ingestion, cron 0 * * * *)" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="380" y="280" width="320" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pg" value="PostgreSQL Flexible Server&#10;(TLS 5432)" style="shape=cylinder3;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="800" y="140" width="180" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="kv" value="Key Vault&#10;(RBAC, managed identity)" style="rounded=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="800" y="290" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="acr" value="Container Registry (ACR)" style="rounded=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="800" y="410" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="logs" value="Log Analytics Workspace" style="rounded=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="800" y="520" width="180" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="zone-ext" value="External" style="rounded=0;dashed=1;fillColor=none;strokeColor=#999999;verticalAlign=top;fontStyle=1;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="340" y="640" width="640" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="cccs" value="Canadian Centre for Cyber Security&#10;Alerts &amp; Advisories API&#10;www.cyber.gc.ca" style="rounded=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="540" y="690" width="260" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-user-app" value="HTTPS" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="user" target="app">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-entra-app" value="OIDC / Easy Auth" style="endArrow=block;html=1;dashed=1;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="entra" target="app">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-app-pg" value="TLS 5432" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="app" target="pg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-job-pg" value="TLS 5432" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="job" target="pg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-job-cccs" value="HTTPS GET (allowlisted)" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="job" target="cccs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-app-kv" value="managed identity" style="endArrow=block;html=1;dashed=1;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="app" target="kv">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-aca-acr" value="image pull" style="endArrow=block;html=1;dashed=1;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="job" target="acr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-aca-logs" value="logs / metrics" style="endArrow=block;html=1;dashed=1;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="job" target="logs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

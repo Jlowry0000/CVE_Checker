@@ -1,0 +1,51 @@
+<mxfile host="app.diagrams.net" agent="CVE Checker" version="24.0.0">
+  <diagram id="er" name="ER Diagram">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1250" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="threat" value="threat&#10;---&#10;id (PK)&#10;nid (UQ)&#10;uuid&#10;serial_number&#10;title&#10;subject&#10;moderation_state&#10;content_hash&#10;is_new&#10;first_seen_at&#10;last_seen_at" style="shape=table;startSize=24;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;spacingLeft=6;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="230" height="240" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cve" value="cve&#10;---&#10;id (PK)&#10;cve_id (UQ)&#10;threat_id (FK)&#10;severity&#10;cvss_score&#10;cwe&#10;affected_products (JSON)&#10;remediation&#10;llm_summary" style="shape=table;startSize=24;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;spacingLeft=6;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="340" y="60" width="230" height="240" as="geometry" />
+        </mxCell>
+
+        <mxCell id="finding" value="finding&#10;---&#10;id (PK)&#10;cve_id (FK)&#10;inventory_item_id (FK)&#10;list_id (FK)&#10;match_type&#10;confidence&#10;needs_review&#10;details (JSON)&#10;(UQ cve_id + inventory_item_id)" style="shape=table;startSize=24;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=6;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="640" y="60" width="240" height="240" as="geometry" />
+        </mxCell>
+
+        <mxCell id="item" value="inventory_item&#10;---&#10;id (PK)&#10;list_id (FK)&#10;product&#10;version&#10;vendor&#10;hostname&#10;asset_id&#10;notes&#10;raw (JSON)" style="shape=table;startSize=24;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=6;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="950" y="60" width="230" height="240" as="geometry" />
+        </mxCell>
+
+        <mxCell id="list" value="inventory_list&#10;---&#10;id (PK)&#10;name&#10;uploaded_by&#10;uploaded_at&#10;row_count&#10;is_active&#10;content_sha256" style="shape=table;startSize=24;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=6;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="950" y="380" width="230" height="200" as="geometry" />
+        </mxCell>
+
+        <mxCell id="run" value="refresh_run&#10;---&#10;id (PK)&#10;trigger&#10;status&#10;new_count&#10;updated_count&#10;unchanged_count&#10;error" style="shape=table;startSize=24;fillColor=#ffe6cc;strokeColor=#d79b00;align=left;spacingLeft=6;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="40" y="400" width="230" height="200" as="geometry" />
+        </mxCell>
+
+        <mxCell id="audit" value="audit_log&#10;---&#10;id (PK)&#10;actor&#10;action&#10;target&#10;detail (JSON)&#10;client_ip" style="shape=table;startSize=24;fillColor=#ffe6cc;strokeColor=#d79b00;align=left;spacingLeft=6;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="340" y="400" width="230" height="180" as="geometry" />
+        </mxCell>
+
+        <mxCell id="r1" value="1" style="endArrow=none;html=1;startArrow=ERone;endArrow=ERmany;startFill=0;endFill=0;" edge="1" parent="1" source="threat" target="cve">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r2" value="" style="endArrow=none;html=1;startArrow=ERone;endArrow=ERmany;startFill=0;endFill=0;" edge="1" parent="1" source="cve" target="finding">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r3" value="" style="endArrow=none;html=1;startArrow=ERone;endArrow=ERmany;startFill=0;endFill=0;" edge="1" parent="1" source="item" target="finding">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r4" value="" style="endArrow=none;html=1;startArrow=ERone;endArrow=ERmany;startFill=0;endFill=0;" edge="1" parent="1" source="list" target="item">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

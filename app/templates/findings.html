@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Findings — CVE Checker{% endblock %}
+{% block content %}
+<h1>Findings</h1>
+<p class="muted">
+  Matches between ingested CVEs and your uploaded software inventory.
+  {# WCAG 2.4.8 (Location): indicate the active filter. #}
+  <a class="filter-link" href="/findings?needs_review=true" {% if needs_review %}aria-current="page"{% endif %}>Only needs-review</a> ·
+  <a class="filter-link" href="/findings" {% if not needs_review %}aria-current="page"{% endif %}>All</a>
+</p>
+
+{% if findings %}
+<div class="table-wrap">
+<table>
+  <caption class="visually-hidden">Findings: matches between CVEs and your inventory</caption>
+  <thead>
+    <tr><th scope="col">CVE</th><th scope="col">Severity</th><th scope="col">Product</th><th scope="col">Version</th><th scope="col">Host</th><th scope="col">Match</th><th scope="col">Confidence</th></tr>
+  </thead>
+  <tbody>
+    {% for f in findings %}
+    <tr>
+      <td><a href="/cves/{{ f.cve.cve_id }}">{{ f.cve.cve_id }}</a></td>
+      <td><span class="sev sev-{{ f.cve.severity or 'unknown' }}">{{ f.cve.severity or '—' }}</span></td>
+      <td>{{ f.inventory_item.product }}</td>
+      <td>{{ f.inventory_item.version or '—' }}</td>
+      <td>{{ f.inventory_item.hostname or '—' }}</td>
+      <td>{{ f.match_type }}{% if f.needs_review %} <span class="badge">review</span>{% endif %}</td>
+      <td>{{ '%.2f' | format(f.confidence) }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="muted">No findings yet. Upload an inventory in Admin and run matching.</p>
+{% endif %}
+{% endblock %}

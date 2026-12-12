@@ -1,0 +1,279 @@
+/*
+ * CVE Checker theme.
+ * Palette taken from the Canada School of Public Service (CSPS) site
+ * (https://www.csps-efpc.gc.ca/catalogue/topics-eng.aspx) and its custom
+ * stylesheet /GCWeb/css/custom/csps.css:
+ *   navy #26374a · slate #4E5B73 · purple #3f2a56 · coral #da797a
+ *   links #335075 · red #d3080c · green #278400 · orange #ee6f24
+ *   info #269abc on #d7faff · greys #f5f5f5 / #f8f9fa / #dee2e6 / #6c757d
+ * Signature CSPS look: light grey panels with a thick left accent border.
+ */
+:root {
+  --csps-navy: #26374a;
+  --csps-navy-dark: #1c2b3a;
+  --csps-slate: #4e5b73;
+  --csps-purple: #3f2a56;
+  --csps-coral: #da797a;
+  --csps-link: #335075;
+  --csps-link-hover: #284162;
+  --csps-red: #d3080c;
+  --csps-green: #278400;
+  --csps-orange: #ee6f24;
+  --csps-info: #269abc;
+  --csps-info-bg: #d7faff;
+  --csps-text: #333333;
+  /* WCAG 1.4.3 (Contrast Minimum): text tokens chosen to reach ≥4.5:1 on the
+     panel (#f5f5f5) / white backgrounds they are used on. */
+  --csps-muted: #595f66;       /* 5.92:1 on #f5f5f5, 6.45:1 on #fff */
+  --csps-green-text: #1e6b00;  /* 5.38:1 on #d8eeca, 6.10:1 on #f5f5f5 */
+  --csps-info-text: #1b6a80;   /* 5.56:1 on #d7faff */
+  --csps-high-text: #6f5629;   /* 6.23:1 on #f9f4d4 */
+  /* WCAG 1.4.11 (Non-text Contrast): ≥3:1 against the white input background. */
+  --csps-input-border: #767676; /* 4.54:1 on #fff */
+  --csps-border: #dee2e6;
+  --csps-bg: #f5f5f5;
+  --csps-bg-alt: #f8f9fa;
+  --csps-white: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+/* --- Utilities ---------------------------------------------------------- */
+/* WCAG 1.3.1: hide a table <caption> (and other labels) visually while
+   keeping them available to assistive technology. */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* WCAG 2.4.1 (Bypass Blocks): skip link, hidden until it receives focus. */
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -3rem;
+  z-index: 100;
+  background: var(--csps-navy);
+  color: var(--csps-white);
+  padding: 0.6rem 1rem;
+  text-decoration: underline;
+  border-radius: 0 0 2px 2px;
+  transition: top 0.15s ease-in-out;
+}
+.skip-link:focus {
+  top: 0;
+  outline: 3px solid #0535d2;
+  outline-offset: 2px;
+}
+
+/* WCAG 1.4.10 (Reflow): long text with embedded newlines renders as paragraphs. */
+.pre-line { white-space: pre-line; }
+
+body {
+  margin: 0;
+  font-family: "Noto Sans", "Lato", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--csps-white);
+  color: var(--csps-text);
+  line-height: 1.5;
+}
+
+/* --- Header / navigation ------------------------------------------------ */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--csps-navy);
+  color: var(--csps-white);
+  border-bottom: 4px solid var(--csps-slate);
+}
+.brand {
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--csps-white);
+  text-decoration: none;
+}
+.topbar nav a {
+  color: var(--csps-white);
+  text-decoration: none;
+  margin-right: 1.25rem;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+}
+.topbar nav a:hover {
+  border-bottom-color: var(--csps-white);
+}
+/* WCAG 2.4.8 (Location): visible indication of the current page. */
+.topbar nav a[aria-current="page"] {
+  border-bottom-color: var(--csps-white);
+  font-weight: 700;
+}
+.who {
+  margin-left: auto;
+  font-size: 0.85rem;
+  color: #d6dde6;
+}
+.who .roles { color: #a9c2dc; margin-left: 0.5rem; }
+
+/* --- Layout ------------------------------------------------------------- */
+main { max-width: 1100px; margin: 0 auto; padding: 1.75rem 1.25rem; }
+footer {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 2rem;
+  color: var(--csps-muted);
+  border-top: 1px solid var(--csps-border);
+}
+h1, h2 { color: var(--csps-navy); font-weight: 600; }
+/* CSPS headings carry a bottom rule. */
+h1 {
+  border-bottom: 0.18em solid var(--csps-navy);
+  padding-bottom: 0.2rem;
+  display: inline-block;
+}
+
+a { color: var(--csps-link); }
+a:hover { color: var(--csps-link-hover); }
+
+/* Findings filter: current-view indicator (WCAG 2.4.8 Location). */
+.filter-link[aria-current="page"] {
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--csps-text);
+  border-bottom: 2px solid var(--csps-navy);
+}
+
+/* --- Stats (CSPS "aside" cards: grey with a thick left accent) ---------- */
+.stats { display: flex; gap: 1rem; flex-wrap: wrap; margin: 1.25rem 0; }
+.stat {
+  background: var(--csps-bg);
+  border-left: 10px solid var(--csps-navy);
+  padding: 1rem 1.25rem;
+  min-width: 130px;
+  display: flex;
+  flex-direction: column;
+}
+.stat:nth-child(2) { border-left-color: var(--csps-purple); }
+.stat:nth-child(3) { border-left-color: var(--csps-info); }
+.stat:nth-child(4) { border-left-color: var(--csps-coral); }
+.stat:nth-child(5) { border-left-color: var(--csps-slate); }
+.stat .value { font-size: 1.75rem; font-weight: 700; color: var(--csps-navy); }
+.stat .label { color: var(--csps-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; }
+
+/* --- Tables ------------------------------------------------------------- */
+/* WCAG 1.4.10 (Reflow): allow wide tables to scroll rather than force the
+   whole page to overflow at narrow viewports. */
+.table-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.5rem 0 1.5rem;
+  border: 1px solid var(--csps-border);
+}
+th, td {
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--csps-border);
+  vertical-align: top;
+}
+thead th {
+  background: var(--csps-bg);
+  color: var(--csps-navy);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+tbody tr:nth-child(even) { background: var(--csps-bg-alt); }
+tbody tr:hover { background: #eef2f6; }
+
+.muted { color: var(--csps-muted); }
+
+/* --- Panels (CSPS aside style) ------------------------------------------ */
+.panel {
+  background: var(--csps-bg);
+  border-left: 10px solid var(--csps-navy);
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+}
+.panel h2 { margin-top: 0; }
+label { display: block; margin: 0.5rem 0; font-weight: 600; }
+label.inline { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 400; }
+input[type=text], input[type=url], input[type=file] {
+  display: block;
+  margin-top: 0.25rem;
+  padding: 0.45rem 0.5rem;
+  background: var(--csps-white);
+  color: var(--csps-text);
+  border: 1px solid var(--csps-input-border);
+  border-radius: 2px;
+  min-width: 280px;
+  font: inherit;
+}
+input[type=text]:focus, input[type=url]:focus, input[type=file]:focus {
+  outline: 3px solid #0535d2;
+  outline-offset: 1px;
+}
+button.primary {
+  background: var(--csps-navy);
+  color: var(--csps-white);
+  border: 1px solid var(--csps-navy);
+  border-radius: 2px;
+  padding: 0.55rem 1rem;
+  cursor: pointer;
+  font-weight: 600;
+  font: inherit;
+}
+button.primary:hover { background: var(--csps-navy-dark); }
+button.primary:focus { outline: 3px solid #0535d2; outline-offset: 1px; }
+button.primary:disabled { opacity: 0.55; cursor: default; }
+.status { margin-left: 0.75rem; color: var(--csps-muted); font-size: 0.9rem; }
+
+/* --- Severity chips ----------------------------------------------------- */
+.sev {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  text-transform: capitalize;
+  border: 1px solid transparent;
+}
+.sev-critical { background: #f3e9e8; color: var(--csps-red); border-color: #e6c6c5; }
+.sev-high { background: #f9f4d4; color: var(--csps-high-text); border-color: #f0e2a8; }
+.sev-medium { background: var(--csps-info-bg); color: var(--csps-info-text); border-color: var(--csps-info); }
+.sev-low { background: #d8eeca; color: var(--csps-green-text); border-color: #b8dca0; }
+.sev-unknown { background: var(--csps-bg); color: var(--csps-muted); border-color: var(--csps-border); }
+
+.badge {
+  background: var(--csps-bg);
+  color: var(--csps-muted);
+  border-radius: 999px;
+  padding: 0.05rem 0.45rem;
+  font-size: 0.7rem;
+  border: 1px solid var(--csps-border);
+}
+.badge.ok { background: #d8eeca; color: var(--csps-green-text); border-color: #b8dca0; }
+.badge.review { background: #ede7f3; color: var(--csps-purple); border-color: #d3c6e0; }
+
+/* --- Detail list -------------------------------------------------------- */
+.detail { display: grid; grid-template-columns: 170px 1fr; gap: 0.35rem 1rem; }
+.detail dt { color: var(--csps-muted); font-weight: 600; }
+.detail dd { margin: 0; }
+
+/* --- Responsive / Reflow (WCAG 1.4.10) ---------------------------------- */
+@media (max-width: 480px) {
+  /* Let the header wrap instead of overflowing the viewport. */
+  .topbar { flex-wrap: wrap; }
+  /* Form controls must be allowed to shrink and fill the available width. */
+  input[type=text], input[type=url], input[type=file] { min-width: 0; width: 100%; }
+  /* Stack the definition list so long values do not force horizontal scroll. */
+  .detail { grid-template-columns: 1fr; }
+}

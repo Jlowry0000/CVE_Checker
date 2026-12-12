@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — CVE Checker{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+
+<section class="stats">
+  <div class="stat"><span class="value">{{ stats.cves }}</span><span class="label">CVEs</span></div>
+  <div class="stat"><span class="value">{{ stats.threats }}</span><span class="label">Advisories</span></div>
+  <div class="stat"><span class="value">{{ stats.findings }}</span><span class="label">Findings</span></div>
+  <div class="stat"><span class="value">{{ stats.needs_review }}</span><span class="label">Needs review</span></div>
+  <div class="stat"><span class="value">{{ stats.inventories }}</span><span class="label">Inventories</span></div>
+</section>
+
+{% if principal and principal.has_role(settings.admin_role) %}
+<section class="actions">
+  <button id="refresh-btn" class="primary" type="button">Refresh now</button>
+  {# WCAG 4.1.3 (Status Messages): live region announces async results. #}
+  <span id="refresh-status" class="status" role="status" aria-live="polite"></span>
+</section>
+{% endif %}
+
+{% if last_run %}
+<p class="muted">
+  Last ingestion: <strong>{{ last_run.status }}</strong>
+  ({{ last_run.trigger }}) at {{ last_run.started_at }}
+  — new {{ last_run.new_count }}, updated {{ last_run.updated_count }},
+  unchanged {{ last_run.unchanged_count }}.
+</p>
+{% endif %}
+
+<h2>Recent CVEs</h2>
+{% if cves %}
+<div class="table-wrap">
+<table>
+  <caption class="visually-hidden">Most recent CVEs</caption>
+  <thead>
+    <tr><th scope="col">CVE</th><th scope="col">Severity</th><th scope="col">Title</th><th scope="col">Products</th></tr>
+  </thead>
+  <tbody>
+    {% for cve in cves %}
+    <tr>
+      <td><a href="/cves/{{ cve.cve_id }}">{{ cve.cve_id }}</a></td>
+      <td><span class="sev sev-{{ cve.severity or 'unknown' }}">{{ cve.severity or '—' }}</span></td>
+      <td>{{ cve.title or '' }}</td>
+      <td>{{ (cve.affected_products or []) | join(', ') }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="muted">No CVEs ingested yet. Use “Refresh now” to fetch advisories.</p>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/app.js"></script>
+{% endblock %}

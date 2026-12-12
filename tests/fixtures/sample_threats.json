@@ -1,0 +1,54 @@
+{
+  "ERROR": false,
+  "response": [
+    {
+      "nid": 9001,
+      "uuid": "11111111-1111-1111-1111-111111111111",
+      "serial_number": "AL26-030",
+      "alert_type": 397,
+      "title": "AL26-030 - Critical vulnerability impacting Microsoft .NET Framework and ASP.NET - CVE-2026-142748",
+      "url": "/en/alerts-advisories/al26-030-test",
+      "subject": "microsoft",
+      "lang": "en",
+      "moderation_state": "published",
+      "date_created": "2026-12-09T14:00:00Z",
+      "date_modified_ts": "2026-12-09T14:47:58Z",
+      "summary": null,
+      "body": [
+        "<p>The Cyber Centre is aware of a <strong>critical</strong> vulnerability affecting Microsoft .NET Framework and ASP.NET applications hosted on Internet Information Services (IIS).</p>",
+        "<p>Tracked as CVE-2026-142748 and classified as improper control of code generation (CWE-94). An unauthenticated remote attacker could exploit it to achieve arbitrary code execution. CVSS base score 9.8.</p>",
+        "<p>Microsoft has released security updates addressing this vulnerability. Organizations should update affected systems immediately.</p>"
+      ]
+    },
+    {
+      "nid": 9002,
+      "uuid": "22222222-2222-2222-2222-222222222222",
+      "serial_number": "AV26-1260",
+      "alert_type": 396,
+      "title": "Microsoft security advisory (AV26-1260)",
+      "url": "/en/alerts-advisories/av26-1260-test",
+      "subject": "microsoft",
+      "lang": "en",
+      "moderation_state": "published",
+      "date_created": "2026-12-11T13:00:00Z",
+      "date_modified_ts": "2026-12-11T13:37:02Z",
+      "summary": null,
+      "body": ["<p>Microsoft has released its monthly security updates.</p>"]
+    },
+    {
+      "nid": 9003,
+      "uuid": "33333333-3333-3333-3333-333333333333",
+      "serial_number": "AL26-000",
+      "alert_type": 397,
+      "title": "Archived alert",
+      "url": "/en/alerts-advisories/archived",
+      "subject": null,
+      "lang": "en",
+      "moderation_state": "archived",
+      "date_created": "2020-01-01T00:00:00Z",
+      "date_modified_ts": "2020-01-01T00:00:00Z",
+      "summary": null,
+      "body": ["<p>Old</p>"]
+    }
+  ]
+}

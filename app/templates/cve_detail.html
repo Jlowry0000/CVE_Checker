@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}{{ cve.cve_id }} — CVE Checker{% endblock %}
+{% block content %}
+<p><a href="/">← Back</a></p>
+<h1>{{ cve.cve_id }}</h1>
+<p class="muted">{{ cve.title or '' }}</p>
+
+<dl class="detail">
+  <dt>Severity</dt><dd><span class="sev sev-{{ cve.severity or 'unknown' }}">{{ cve.severity or '—' }}</span></dd>
+  <dt>CVSS</dt><dd>{{ cve.cvss_score if cve.cvss_score is not none else '—' }}</dd>
+  <dt>CWE</dt><dd>{{ cve.cwe or '—' }}</dd>
+  <dt>Published</dt><dd>{{ cve.published_at or '—' }}</dd>
+  <dt>Affected products</dt><dd>{{ (cve.affected_products or []) | join(', ') or '—' }}</dd>
+  <dt>Source</dt>
+  <dd>
+    {% if cve.source_url and cve.source_url.startswith('/') %}
+      {# Only build an on-host link when the upstream value is a site-relative
+         path; a crafted value such as "@evil.com/x" is rendered as text. #}
+      <a href="https://www.cyber.gc.ca{{ cve.source_url }}" rel="noopener noreferrer" target="_blank">Cyber Centre advisory</a>
+    {% elif cve.source_url %}
+      {{ cve.source_url }}
+    {% else %}—{% endif %}
+  </dd>
+</dl>
+
+<h2>What is the issue</h2>
+{% if cve.llm_summary %}
+  <p>{{ cve.llm_summary }}</p>
+{% endif %}
+<p class="pre-line">{{ cve.description or 'No description extracted.' }}</p>
+
+{% if cve.remediation %}
+<h2>Remediation</h2>
+<p class="pre-line">{{ cve.remediation }}</p>
+{% endif %}
+
+<h2>Affected assets in inventory</h2>
+{% if findings %}
+<div class="table-wrap">
+<table>
+  <caption class="visually-hidden">Affected assets in inventory for {{ cve.cve_id }}</caption>
+  <thead><tr><th scope="col">Product</th><th scope="col">Version</th><th scope="col">Host</th><th scope="col">Match</th><th scope="col">Confidence</th></tr></thead>
+  <tbody>
+    {% for f in findings %}
+    <tr>
+      <td>{{ f.inventory_item.product }}</td>
+      <td>{{ f.inventory_item.version or '—' }}</td>
+      <td>{{ f.inventory_item.hostname or '—' }}</td>
+      <td>{{ f.match_type }}{% if f.needs_review %} <span class="badge">review</span>{% endif %}</td>
+      <td>{{ '%.2f' | format(f.confidence) }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="muted">No inventory matches for this CVE.</p>
+{% endif %}
+{% endblock %}

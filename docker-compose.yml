@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: cvechecker
+      POSTGRES_PASSWORD: cvechecker
+      POSTGRES_DB: cvechecker
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cvechecker"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build: .
+    environment:
+      CVECHK_ENVIRONMENT: development
+      CVECHK_DATABASE_URL: postgresql+psycopg://cvechecker:cvechecker@db:5432/cvechecker
+      CVECHK_DEV_AUTH_ENABLED: "true"
+      CVECHK_DEV_AUTH_ROLES: "Admin,Viewer"
+      CVECHK_AUTO_CREATE_SCHEMA: "true"
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
